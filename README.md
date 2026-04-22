@@ -389,7 +389,7 @@ AI 在很多时候不需要像人类一样阅读注释才能理解函数的功�
 ## 22. API 调用
 
 ### 设置额度限制
-给 API 设置额度限制。如果订阅的是 Claude Pro 或 Max，需注意拦截机制，手动设置额度限制是必要的。
+给 API 设置额度限制。如果订阅的是 Claude Pro 或 Claude Max，套餐的额度耗尽后不会拦截，而是自动切换为按量付费，因此手动设置额度限制是必要的。
 
 ### 强制输出 JSON 格式
 
@@ -858,7 +858,7 @@ The AI often doesn't need to read comments to understand what a function does. F
 
 ### Set spending limits
 
-Configure spending limits on your API key. If you're on a Claude Pro or Max subscription, note that the built-in throttling mechanism may not be sufficient — setting a manual spending limit is advisable.
+Configure spending limits on your API key. If you're on a Claude Pro or Claude Max subscription, note that once your plan's quota is exhausted, usage does not stop — it automatically switches to pay-as-you-go billing. Setting a manual spending limit is therefore advisable.
 
 ### Force JSON output
 
