@@ -112,7 +112,7 @@ Claude Code 每次运行时都需要读取 CLAUDE.md，而 CLAUDE.md 分为全�
 
 ### 优化长程任务 Skill
 
-如果你的 skill 需要执行长程任务，还可用能力较强的模型配合 `skill-refiner` skill （【链接在下方】）优化你的 skill，让你的 skill 被能力较弱的模型运行时也可以获得较好的 prompt alignment，进而可以换用能力较弱的模型来执行任务。
+如果你的 skill 需要执行长程任务，还可用能力较强的模型配合 [skill-refiner skill](https://github.com/Hytidel/skill-refiner) 优化你的 skill，让你的 skill 被能力较弱的模型运行时也可以获得较好的 prompt alignment，进而可以换用能力较弱的模型来执行任务。
 
 ### 简单任务
 
@@ -120,7 +120,7 @@ Claude Code 每次运行时都需要读取 CLAUDE.md，而 CLAUDE.md 分为全�
 
 ### 使用 Advisor Strategy
 
-使用 advisor strategy（https://claude.com/blog/the-advisor-strategy），用 Sonnet 或 Haiku 作为执行者，给它们配上 Opus 作为顾问。执行者遇到无法合理解决的问题时会向顾问寻求指导，顾问访问共享的上下文并返回指导意见，由执行者继续执行。
+使用 [Advisor Strategy](https://claude.com/blog/the-advisor-strategy)，用 Sonnet 或 Haiku 作为执行者，给它们配上 Opus 作为顾问。执行者遇到无法合理解决的问题时会向顾问寻求指导，顾问访问共享的上下文并返回指导意见，由执行者继续执行。
 
 顾问只给执行者提供指导意见，本身不进行工具调用或面向用户的输出。
 
@@ -204,7 +204,7 @@ Claude Code 每次运行时都需要读取 CLAUDE.md，而 CLAUDE.md 分为全�
 
 ### 使用 AI 友好的文件格式
 
-比如 Markdown、JSON、CSV、XML 等，而不是包含很多样式代码的 AI 不友好的文件格式，比如 HTML、Word 等。必要时，将其他文件格式通过 MinerU （https://mineru.net/OpenSourceTools/Extractor）转化为 Markdown 格式后，再喂给 AI。
+比如 Markdown、JSON、CSV、XML 等，而不是包含很多样式代码的 AI 不友好的文件格式，比如 HTML、Word 等。必要时，将其他文件格式通过 [MinerU](https://mineru.net/OpenSourceTools/Extractor) 转化为 Markdown 格式后，再喂给 AI。
 
 对于网页，可以在 AI 浏览器中打开该网页，并输入提示词：
 
@@ -220,7 +220,7 @@ Claude Code 每次运行时都需要读取 CLAUDE.md，而 CLAUDE.md 分为全�
 
 ### 使用更简洁的文件格式
 
-使用比 JSON 更简洁的 TOON 格式（https://github.com/toon-format/toon）。
+使用比 JSON 更简洁的 [TOON 格式](https://github.com/toon-format/toon)。
 
 
 
@@ -305,7 +305,7 @@ Claude Code 每次运行时都需要读取 CLAUDE.md，而 CLAUDE.md 分为全�
 
 ### 使用 caveman skill
 
-caveman skill （https://github.com/juliusbrussee/caveman）可以极度简化 AI 的输出内容，删掉所有废话，允许碎片化表达，只保留关键的部分。注意，使用文言文输出未必能减少 token，因为 token 数与汉字数并非严格一一对应。实际每个汉字对应多少 token 与采用的 tokenizer 有关。
+[caveman skill](https://github.com/juliusbrussee/caveman) 可以极度简化 AI 的输出内容，删掉所有废话，允许碎片化表达，只保留关键的部分。注意，使用文言文输出未必能减少 token，因为 token 数与汉字数并非严格一一对应。实际每个汉字对应多少 token 与采用的 tokenizer 有关。
 
 ### 截断或摘要工具调用的结果
 
@@ -315,7 +315,7 @@ caveman skill （https://github.com/juliusbrussee/caveman）可以极度简化 A
 
 常用的命令，如 ls, git status, cargo test 等可能会输出很多信息。
 
-给 agent 安装 rtk （https://github.com/rtk-ai/rtk）的 hook 后，再次执行这些命令时它们会被重写，rtk 会压缩这些命令的输出，只将重要的部分传递给 agent。
+给 agent 安装 [rtk](https://github.com/rtk-ai/rtk) 的 hook 后，再次执行这些命令时它们会被重写，rtk 会压缩这些命令的输出，只将重要的部分传递给 agent。
 缺点：被压缩的部分可能包含一些 rtk 觉得不重要但 agent 觉得重要的信息。
 
 
@@ -357,7 +357,7 @@ Claude Code 有时需要检索本地的文件，默认的搜索方式是关键�
 但这两种方式依旧是匹配关键词。
 
 ### 语义检索
-如果需要同时支持关键词检索和语义检索，可以使用 QMD（Query Markup Documents，https://github.com/tobi/qmd），向量化、检索等过程都通过本地小模型完成。
+如果需要同时支持关键词检索和语义检索，可以使用 [QMD（Query Markup Documents）](https://github.com/tobi/qmd)，向量化、检索等过程都通过本地小模型完成。
 
 ### 缓存常用问答
 对于电商客服等经常需要回答类似的问题的场景，可缓存常见问题的回答并配合语义检索，以节省 token、降低延时。这需要在应用层自行实现，不是 Claude Code 自带的功能。
@@ -370,7 +370,7 @@ Claude Code 有时需要检索本地的文件，默认的搜索方式是关键�
 先用能力较弱的模型或其他 agent 产品的每日免费额度遍历开源项目的所有文件，写一份详细的项目文档，包含项目文件树、每个文件的说明、每个模块的功能等，将其作为能力较强的模型的参考文档。
 
 ### 使用 code-review-graph MCP
-使用 code-review-graph MCP （https://github.com/tirth8205/code-review-graph）增量追踪代码库的修改。
+使用 [code-review-graph MCP](https://github.com/tirth8205/code-review-graph) 增量追踪代码库的修改。
 
 ### 使用 LSP
 使用 Claude Code 等原生支持 LSP 的 agent 产品，或安装 `Piebald-AI/claude-code-lsps marketplace` 等社区 LSP 插件，避免阅读代码时用 grep 检索标识符。
@@ -415,7 +415,7 @@ AI 在很多时候不需要像人类一样阅读注释才能理解函数的功�
 
 Antigravity 中也有 Claude 等模型。你可以先通过 Google 的教育活动获得一年的 Google AI Premium，可以获得更高的免费使用额度。
 
-也可以用 CLIProxyAPI （https://github.com/router-for-me/CLIProxyAPI）这个开源项目，将 Antigravity 等 AI IDE 中的 API 反代出来白嫖，但这样的 API 不够纯净，比如可能带有 AI IDE 的系统提示词。
+也可以用 [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) 这个开源项目，将 Antigravity 等 AI IDE 中的 API 反代出来白嫖，但这样的 API 不够纯净，比如可能带有 AI IDE 的系统提示词。
 
 
 
@@ -425,7 +425,7 @@ Antigravity 中也有 Claude 等模型。你可以先通过 Google 的教育活�
 购买模型产商的订阅、会员、coding plan 等并尽量把额度用满时，实际每 token 的花费比按量计费低。但订阅 Anthropic 对中国用户不友好。
 
 ### 选用便宜 token 渠道
-按量计费时，选用更便宜的 API 渠道。我用的是这个 ￥1 人民币换 \$1 美金的使用额度，甚至不到 ￥1 人民币换 \$1 美金的使用额度的中转站。（https://ecn3i3nh9c7v.feishu.cn/wiki/L7DwwjEx1iQDNukokflcXfj3n2d）
+按量计费时，选用更便宜的 API 渠道。我用的是这个 ￥1 人民币换 \$1 美金的使用额度，甚至不到 ￥1 人民币换 \$1 美金的使用额度的中转站。[链接](https://ecn3i3nh9c7v.feishu.cn/wiki/L7DwwjEx1iQDNukokflcXfj3n2d)
 
 ### 本地模型
 买台主机，买个显卡，跑本地模型，比如 Google Gamma。
@@ -572,7 +572,7 @@ Use Opus for complex tasks, Haiku for trivially simple ones, and Sonnet for most
 
 ### Optimize long-horizon task skills
 
-If a skill involves a long-horizon task, use a more capable model together with the `skill-refiner` skill (link below) to refine the skill's specification. A well-refined skill achieves strong prompt alignment even when executed by a less capable model, allowing you to downgrade the execution model.
+If a skill involves a long-horizon task, use a more capable model together with the [skill-refiner skill](https://github.com/Hytidel/skill-refiner) to refine the skill's specification. A well-refined skill achieves strong prompt alignment even when executed by a less capable model, allowing you to downgrade the execution model.
 
 ### Simple tasks
 
